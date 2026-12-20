@@ -1,0 +1,8 @@
+{
+  "scope": "多端购物车按 SKU 幂等合并器，通过 merge_seq 防止重复合并翻倍数量并执行单 SKU 限购上限保护。",
+  "domain": "合并序号重放、SKU 限购上限与合并数量共 16 组购物车合并验证。",
+  "mutant": [
+    "    if merged > max_per_sku { merged = max_per_sku; }",
+    "    if merged > max_per_sku { merged = merged; }"
+  ]
+}
