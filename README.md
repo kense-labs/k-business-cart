@@ -1,6 +1,6 @@
 # k-business-cart
 
-K1888 · 购物车合并 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1888 · 购物车合并 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 多端购物车按 SKU 幂等合并器，通过 merge_seq 防止重复合并翻倍数量并执行单 SKU 限购上限保护。
 
@@ -11,7 +11,7 @@ K1888 · 购物车合并 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import business_cart;`：
 
 ```sh
-k add kense-labs/k-business-cart --version "^0.1.0"
+k add kense-labs/k-business-cart --version "^0.1.1"
 k lock
 k audit
 ```
