@@ -1,7 +1,7 @@
 namespace business_cart;
 
 import std;
-import .internal.core;
+import .internal.business_cart_core;
 
 struct CartItem {
     sku:            i64 = 1,
@@ -23,7 +23,7 @@ fn cart_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn merge_cart(item: CartItem&, guest_qty: i64, merge_seq: i64, max_per_sku: i64) -> MergeResult {
-    if !core::valid_qty(guest_qty) || max_per_sku <= 0 {
+    if !business_cart_core::valid_qty(guest_qty) || max_per_sku <= 0 {
         return MergeResult { ok: false, rc: 1, qty_after: item.qty, capped: false };
     }
     if merge_seq <= item.last_merge_seq {

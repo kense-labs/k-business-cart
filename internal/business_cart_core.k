@@ -1,4 +1,4 @@
-namespace core;
+namespace business_cart_core;
 
 import std;
 
