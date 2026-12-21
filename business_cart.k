@@ -16,13 +16,13 @@ struct MergeResult {
     capped:    bool = false,
 }
 
-fn cart_diagnostic(rc: i64) -> const u8[:] {
+inline fn cart_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_cart_quantity_or_cap"; }
     return "replayed_cart_merge_seq";
 }
 
-fn merge_cart(item: CartItem&, guest_qty: i64, merge_seq: i64, max_per_sku: i64) -> MergeResult {
+inline fn merge_cart(item: CartItem&, guest_qty: i64, merge_seq: i64, max_per_sku: i64) -> MergeResult {
     if !business_cart_core::valid_qty(guest_qty) || max_per_sku <= 0 {
         return MergeResult { ok: false, rc: 1, qty_after: item.qty, capped: false };
     }
